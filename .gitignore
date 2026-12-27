@@ -1,0 +1,11 @@
+# Keep diagnostics and actual conversations out of the source repository.
+*.png
+*.log
+*.zip
+*.jsonl
+.env
+.env.*
+node_modules/
+__pycache__/
+.pulse-output/
+private/

@@ -1,0 +1,80 @@
+<section id="pulse-check" aria-label="对话脉搏">
+  <style>
+    #pulse-check{display:grid;gap:calc(var(--font-size-base)*.5);font-variant-numeric:tabular-nums}
+    #pulse-check .pulse-wrap{display:flex;flex-wrap:wrap;gap:var(--font-size-base);align-items:center}
+    #pulse-check .pulse-arc{flex:1 1 270px;min-width:0;text-align:center}
+    #pulse-check .pulse-info{flex:1 1 218px;min-width:0;display:grid;gap:calc(var(--font-size-base)*.5)}
+    #pulse-check .pulse-item{display:flex;align-items:baseline;justify-content:space-between;gap:calc(var(--font-size-base)*.5);flex-wrap:wrap}
+    #pulse-check .meter{display:block;width:100%;overflow:visible}
+    #pulse-check .meter text{font-size:12px;fill:var(--foreground)}
+    #pulse-check .pulse-caption{margin-top:calc(var(--font-size-base)*.25)}
+  </style>
+  <h2>对话脉搏 · {{title}}</h2>
+  <div class="pulse-wrap">
+    <div class="pulse-arc">
+      <svg class="meter" role="img" aria-label="{{title}}，{{score}}" data-reading="{{reading}}" data-upper="{{upper}}" hidden></svg>
+      <h1>{{score}}</h1>
+      <div class="text-small text-muted pulse-caption">{{basis}}</div>
+    </div>
+    <div class="pulse-info">
+      <div class="pulse-item"><span>正文 Token</span><strong>{{tokens}}</strong></div>
+      <div class="pulse-item text-small text-muted"><span>{{scope}}</span><span>{{method}}</span></div>
+      <hr>
+      <div class="pulse-item"><span>完整问答</span><span>{{turns}}</span></div>
+      <div class="pulse-item"><span>上下文占用</span><span>{{pressure}}</span></div>
+      <div class="pulse-item"><span>已确认异常</span><span>{{errors}}</span></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    const root=document.getElementById('pulse-check');
+    const svg=root.querySelector('.meter');
+    const ns='http://www.w3.org/2000/svg';
+    const reading=Number(svg.getAttribute('data-reading'));
+    const upper=Number(svg.getAttribute('data-upper'));
+    function draw(){
+      const w=Math.floor(svg.parentElement.getBoundingClientRect().width);
+      if(w<130)return;
+      const r=Math.min(151,(w-46)/2),cx=w/2,cy=r+26,h=cy+13;
+      svg.setAttribute('viewBox','0 0 '+w+' '+h);
+      svg.setAttribute('height',h);
+      function pos(v,radius){
+        const a=Math.PI*v/100;
+        return [cx-radius*Math.cos(a),cy-radius*Math.sin(a)];
+      }
+      const layer=document.createElementNS(ns,'g');
+      function mark(tag,attrs,label){
+        const el=document.createElementNS(ns,tag);
+        for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));
+        if(label!==undefined)el.textContent=String(label);
+        layer.appendChild(el);
+      }
+      function band(a,b,stroke){
+        mark('path',{d:'M'+pos(a,r).join(' ')+' A'+r+' '+r+' 0 0 1 '+pos(b,r).join(' '),fill:'none',stroke,'stroke-width':10,'stroke-linecap':'round'});
+      }
+      band(0,100,'var(--border)');
+      if(reading>0)band(0,reading,'var(--viz-series-1)');
+      for(const v of w<260?[0,65,100]:[0,25,45,65,85,100]){
+        const [x,y]=pos(v,r+17);
+        mark('text',{x,y:y+4,'text-anchor':'middle'},v);
+        const [x1,y1]=pos(v,r-13),[x2,y2]=pos(v,r-8);
+        mark('line',{x1,y1,x2,y2,stroke:'currentColor','stroke-width':v===65?2:1});
+      }
+      if(reading>=0){
+        const [x,y]=pos(reading,r-3),a=Math.PI*reading/100;
+        const dx=4*Math.sin(a),dy=-4*Math.cos(a);
+        mark('path',{d:'M'+(cx+dx)+' '+(cy+dy)+' L'+x+' '+y+' L'+(cx-dx)+' '+(cy-dy)+' Z',fill:'var(--viz-series-1)'});
+        mark('circle',{cx:x,cy:y,r:4,fill:'var(--viz-series-1)'});
+        if(upper>reading){
+          const [x2,y2]=pos(upper,r);
+          mark('line',{x1:cx,y1:cy,x2,y2,stroke:'var(--viz-series-2)','stroke-width':3,'stroke-dasharray':'6 4'});
+        }
+        mark('circle',{cx,cy,r:7,fill:'var(--viz-series-1)'});
+      }
+      svg.replaceChildren(layer);
+      svg.removeAttribute('hidden');
+    }
+    try{draw();if(typeof ResizeObserver!=='undefined')new ResizeObserver(draw).observe(svg.parentElement)}catch{svg.style.display='none'}
+  })();
+  </script>
+</section>

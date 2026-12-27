@@ -1,0 +1,48 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "tomret"
+  },
+  "description": "新对话里单独说“测试一下”或“测一下”即可检测对话状态，显示风险仪表和正文 Token，必要时主动提醒换窗并交接。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "brandColor": "#4855E6",
+        "capabilities": [
+          "Interactive"
+        ],
+        "category": "Productivity",
+        "composerIcon": "./assets/pulse.svg",
+        "defaultPrompt": [
+          "状态检测",
+          "严格模式测一下",
+          "生成当前对话的交接备忘录"
+        ],
+        "developerName": "tomret",
+        "displayName": "对话脉搏",
+        "logo": "./assets/pulse.svg",
+        "longDescription": "检查对话状态并在最终答复中附上代码绘制的仪表和文字结果。图表无法显示时可补发 PNG。区分正文实算、粗估与无法统计。支持主动提醒换窗及已授权的脱敏续接。跨窗口调用取决于当前会话提供的功能。",
+        "shortDescription": "测试一下，查看对话风险、Token 和换窗建议"
+      }
+    }
+  },
+  "name": "chat-risk-monitor",
+  "version": "1.7.8",
+  "keywords": [
+    "测试一下",
+    "测一下",
+    "状态检测",
+    "你降智了吗",
+    "对话脉搏",
+    "上下文",
+    "Token",
+    "风险指针",
+    "降智预警",
+    "换窗口",
+    "交接备忘录",
+    "测试",
+    "检测一下",
+    "今日Token",
+    "近七天用量"
+  ]
+}

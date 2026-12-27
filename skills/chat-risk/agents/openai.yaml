@@ -1,0 +1,6 @@
+interface:
+  display_name: 对话脉搏
+  short_description: 测试、测试一下、测一下、状态检测、查看风险指针和 Token
+  default_prompt: 测试一下
+policy:
+  allow_implicit_invocation: true
