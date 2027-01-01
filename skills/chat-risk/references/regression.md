@@ -143,6 +143,14 @@ async function regression(run,read){
  const interrupted={...repeatImages,messages:repeatImages.messages.map((m,i)=>i===6?'看看风景图片':m)};
  const quietChain=await run(read,interrupted);
  test(quietChain.path==='quiet','连续补图遇到其他用户话题即停止');
+ for(const q of ['我看到图了','图显示出来了']){
+   const ack=await run(read,{...config,messages:['测试','完成',q]});
+   test(ack.path==='quiet','确认看到图不补发 '+q);
+ }
+ const ended=await run(read,{...repeatImages,messages:repeatImages.messages.map((m,i)=>i===6?'我看到图了':m)});
+ test(ended.path==='quiet','确认消息截断补图链');
+ const latest=await run(read,{...repeatImages,messages:repeatImages.messages.map((m,i)=>i===6?'宽松模式测试':m)});
+ test(latest.retryPng===true&&latest.data.mode==='宽松','最近检测模式优先');
  const fallbackChain=recover(fixtureReview(repeatImages));
  test(fallbackChain.data.mode==='严格'&&fallbackChain.reasons.includes('requested'),'备用评分同样识别连续补图');
 
@@ -213,6 +221,10 @@ async function regression(run,read){
  test(sent.delivery==='native_accepted'&&sent.display==='not_confirmed'&&sent.sendAgain===false,'发送接受仍不代表客户端显示');
  const uncertain=deliveryFn.planLibraryDelivery(savedImage,{nativeAvailable:true,nativeReceipt:{accepted:true,ids:['libfile_wrong']}});
  test(uncertain.delivery==='uncertain'&&uncertain.sendAgain===false,'回执非同一ID先核对不重复发送');
+ for(const nativeReceipt of [{},{accepted:true,ids:[savedImage.id],uncertain:true},{accepted:true,ids:[savedImage.id],failed:true}]){
+   const ambiguous=deliveryFn.planLibraryDelivery(savedImage,{nativeAvailable:true,nativeReceipt});
+   test(ambiguous.delivery==='uncertain'&&ambiguous.sendAgain===false&&ambiguous.display==='not_confirmed','缺项或矛盾回执不可确认或重发 '+JSON.stringify(nativeReceipt));
+ }
  const listed=deliveryFn.planLibraryDelivery(savedImage,{nativeReceipt:{failed:true}});
  test(listed.delivery==='link_only'&&listed.draft.includes('未确认内联展示')&&!listed.draft.includes('!['),'真实Library链接明确不是图片内联');
  const unsafe=deliveryFn.planLibraryDelivery({...savedImage,url:'https://chatgpt.com/library?file_id=libfile_wrong&account_id=personal'});

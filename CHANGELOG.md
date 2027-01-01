@@ -1,5 +1,10 @@
 # Changelog · 版本记录
 
+## Unreleased · 本地修复
+
+- Stop chart retries on positive acknowledgements. Treat empty or contradictory native receipts as uncertain.
+- 确认看到图时停止补图，空回执或矛盾回执保持未核实。新增 7 项合成断言，共 109 项。宿主未核实。
+
 ## 1.7.8 — local candidate, 2026-12-27
 
 - Fix recognition of repeated chart follow-ups without a two-request lookback cap.

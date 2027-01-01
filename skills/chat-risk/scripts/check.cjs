@@ -216,7 +216,9 @@ function inferRequest(input){
   const compact=q.replace(/[ \t　]/gu,'');
   const follow=/^(?:那|还有|我的|那个|刚才的|刚刚的|上次的)?(?:图(?:表|片|了)?(?:呢|哪去了|在哪|去哪里了|怎么没了)?|仪表盘(?:呢|了)?|指针呢|怎么(?:没|没有)(?:显示)?图(?:表)?|为什么(?:没|没有)(?:出|显示)?图(?:表)?|补(?:个|一下)?图(?:表)?|再(?:显示|发)一次图(?:表)?)$/u;
   const absent=/^(?:(?:我|这次|刚才|还是|又|也|怎么|为什么|咋|一直|依然|这里|这边|现在|上次|你|这张|的|没有|没|看不|看不到|无法|不|看到|看见|显示|出来|出现|加载|找不到|发|给我|了|呢|啊|呀|，|,|。|[?？!！]){0,15})(?:图表?|图片|仪表盘)(?:(?:我|为什么|怎么|还是|也|没有|看不到|没|显示|出来|了|呢|啊|呀|，|,|。|[?？!！]){0,10})$/u;
-  if(input._follow!==false&&(follow.test(compact)||absent.test(compact))){
+  // Acknowledgements like 我看到图了 must also end a previous retry chain.
+  const wantsChart=q=>follow.test(q)||(/没|不|无法/u.test(q)&&absent.test(q));
+  if(input._follow!==false&&wantsChart(compact)){
     let prior=input.roles.lastIndexOf('user',input.roles.length-2);
     // Walk only consecutive visible user follow-ups, stopping at the first different topic.
     // lastIndexOf moves strictly backwards, so the scan is bounded by the supplied roles.
@@ -224,7 +226,7 @@ function inferRequest(input){
       const raw=input.messages[prior];
       if(typeof raw!=='string'||raw.length>160)break;
       const prev=raw.trim().replace(/[。！？?!.，,、；;\s]+$/u,'').replace(/[ \t　]/gu,'');
-      if(!follow.test(prev)&&!absent.test(prev))break;
+      if(!wantsChart(prev))break;
       prior=input.roles.lastIndexOf('user',prior-1);
     }
     if(prior>=0&&input.roles.length>1){

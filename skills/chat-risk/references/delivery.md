@@ -70,9 +70,9 @@ function planLibraryDelivery(saved,host={}){
     typeof saved.summary!=='string'||saved.summary.length>10000)throw Error('image identity');
  const base={summary:saved.summary,id:saved.id,name:saved.name,bytes:saved.bytes,display:'not_confirmed',save:'verified',render:'reused'};
  const native=host.nativeReceipt;
- if(native?.accepted===true&&Array.isArray(native.ids)&&native.ids.includes(saved.id))
+ if(native?.accepted===true&&native.failed!==true&&native.uncertain!==true&&Array.isArray(native.ids)&&native.ids.includes(saved.id))
    return {...base,format:'native_attachment',draft:saved.summary,delivery:'native_accepted',attachmentId:saved.id,sendAgain:false};
- if(native?.uncertain===true||(native?.accepted===true&&(!Array.isArray(native.ids)||!native.ids.includes(saved.id))))
+ if(native!=null&&(native.uncertain===true||native.accepted===true||native.failed!==true))
    return {...base,format:'text',draft:saved.summary+'\n图已保存，但附件投递结果未核实；先查看原消息，不重复上传或发送。',delivery:'uncertain',sendAgain:false};
  if(host.nativeAvailable===true&&!native?.failed)
    return {...base,format:'attachment_pending',draft:saved.summary+'\n原图已保存，尚待在本次消息附上该文件。',delivery:'native_required',attachmentId:saved.id};

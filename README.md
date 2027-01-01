@@ -8,7 +8,8 @@ A local-first conversation diagnostic toolkit. Counts verifiable visible message
 
 - v1.7.7 was the previous private plugin/export baseline.
 - v1.7.8 fixes consecutive missing-image follow-ups and whitespace normalization across local, portable and fallback scoring entry points.
-- 102 synthetic regression assertions and a local PNG check passed. Host installation, automatic cross-conversation trigger and live attachment delivery are **not verified** with this candidate. Source hosting does not install or publish a plugin.
+- Chart acknowledgements end retry chains. Incomplete or conflicting native receipts require checking the original message before resending.
+- 109 synthetic regression assertions and a local PNG check passed. Host installation, automatic cross-conversation trigger and live attachment delivery are **not verified** with this candidate. Source hosting does not install or publish a plugin.
 - This repository retains the portable export structure and public reference tokenizer resources. It contains no actual chat transcripts, private plugin IDs, API keys or account credentials.
 
 ## Quick verification
