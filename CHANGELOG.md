@@ -2,6 +2,8 @@
 
 ## Unreleased · 本地修复
 
+- Include U+017F in case-insensitive contraction matching across all four tokenizer copies.
+- 修复长 s 缩写分词，新增逐 ID 与消息计数回归，累计 111 项。两套词表和评分规则未变。
 - Stop chart retries on positive acknowledgements. Treat empty or contradictory native receipts as uncertain.
 - 确认看到图时停止补图，空回执或矛盾回执保持未核实。新增 7 项合成断言，共 109 项。宿主未核实。
 

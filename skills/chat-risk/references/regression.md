@@ -22,6 +22,15 @@ async function regression(run,read){
  run=(reader,input)=>actualRun(reader,fixtureReview(input));
  const ledger=[],config={newConversation:true,scope:'visible',topics:1,roles:['user','assistant','user'],messages:['你好','你好！','测试一下'],flags:Array(6).fill(false),renderDial:true};
  const test=(ok,name)=>{if(!ok)throw Error(name);ledger.push(name)};
+ // tiktoken 0.12.0 encode_ordinary, U+017F folds to s in contractions.
+ const longS="a'\u017F'start";
+ const counterSource=(await read('references/counter.md')).split('\x60\x60\x60js\n')[1].split('\x60\x60\x60')[0];
+ const makeRef=Function(counterSource+';return makeCounter')();
+ const ranks=(await Promise.all(['o1','o2','o3'].map(n=>read('assets/'+n+'.txt')))).join('');
+ const ids=[];
+ test(makeRef(ranks).count(longS,ids)===5&&ids.join(',')==='64,6,70067,6,5236','长 s 缩写逐 ID 核对');
+ const folded=await run(read,{...config,messages:[longS,'你好！','测试一下']});
+ test(folded.counted&&folded.data.tokens.o===9,'长 s 缩写按消息分词');
  const r=await run(read,config);
  test(r.counted&&r.data.turns===1&&r.audit.pending===1&&r.tokenRange[0]>0,'新对话检测');
  test(r.pointer&&!r.pointer.upper&&r.bounds.upper&&r.grading==='暂不能定级'&&r.focus.points===0.2&&r.focus.coverage===50,'数据不足时单针贡献');

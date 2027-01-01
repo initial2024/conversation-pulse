@@ -1,10 +1,10 @@
 f32c81df09e34ff0beb5b989a2db0f3dec650fd95809bb15dc66b6c8a9531f69  ./.codex-plugin/plugin.json
 021a6e76995cd4dac25b2084470cd7adab490a2b427469f8c17b2763e84ad358  ./.gitignore
 acd0a6ffb2074bdf821ba1b9f9fcffae0588d10cc2a1a1eae9a5b4c2369015ea  ./AGENTS.md
-3a930c27f2536fc46c613ce38e260ff0dff01ffad26a484c81239833d0004964  ./CHANGELOG.md
+d7e0fd65dcbb9c75e07cab4223cd98f42bb9797c334f6c4cc4275dd6536bd6b1  ./CHANGELOG.md
 d0463ca86a45cfb46d9e8067add8990d233017d6fab39376271e9d0fc3a53665  ./MUSE.md
-fef11d58f4d8031ea4b954f0e7e81722cc244293d0673621d782405820c061c0  ./README.md
-069b05703cd2f813d72f51ca34309a40d071e51de6f6b5d9f6e1e2192c4ae827  ./README.zh-CN.md
+7109f295ac2b057d1dec2dd97b290d8671df309b76cc8fca026f26a6139703c7  ./README.md
+e657e33d8bb9451219688f987c7270e997c6811ae5a77d4b069f87922f5f2773  ./README.zh-CN.md
 a932cc9a0e2f589d698362b449481d359dea247196276d119ab162a37b6a144f  ./THIRD_PARTY_NOTICES.md
 c6af4bc60c22bc698312e508fe8c1c43136fd1142884bc888918495a74970eaf  ./assets/pulse.svg
 28fc845e30a5723401ee1e271227b1300bc44d89885597fe36fa7f522308545d  ./plugin.json
@@ -16,13 +16,13 @@ d6aaf8de3ac7a69b77fe84b64970ee6e100da5fcc248febcc2f3762a90db8e73  ./skills/chat-
 6ebe5317d3dbfb197bd7bdbe8ec9d08fe577002e51f32fda56b0a7621b9b61ba  ./skills/chat-risk/assets/o2.txt
 ed4dca8d78e27660764eb5819300467f335c07336ea8b40bf07e89b34dd05e33  ./skills/chat-risk/assets/o3.txt
 dd39ddd07feb5102ef6f44f3bc4180f2b0838fb6165314532fb4070d864c9fc7  ./skills/chat-risk/references/continuity.md
-73075c4e4d7810af7bb0b010cc89463f81f07080d7e9d4cee918c8c445a9e4eb  ./skills/chat-risk/references/counter.md
-e9dccd05daf7f3ce6ecedffa52f2399bc165db8bc912acbc6706d2f060191698  ./skills/chat-risk/references/dashboard.md
+30611d5427e380196c68afaa6c49e0ba0667514dbcde1156f98420bc9e035862  ./skills/chat-risk/references/counter.md
+b2ff0de9ce6f1b6362275936880e9522ad6411d1d44567329c29e4b0d0738eed  ./skills/chat-risk/references/dashboard.md
 9b20b232c6554eb378bd3563904bec445c25dc7fea8e0536b320733540c768bc  ./skills/chat-risk/references/delivery.md
 15d30966275790a31a35e7bd3e92be424baed67b94d69a4b8d49ec7849bb540f  ./skills/chat-risk/references/full-workflow.md
 e31032398f6cf1729dec1fdbb2d43e878611da7ff3d97cd557013296c5d19850  ./skills/chat-risk/references/pulse-card.html
-8871f049fa77c0b958ab3f5f373af507286b36f92943df20ad27340c87cbef15  ./skills/chat-risk/references/regression.md
-74596d21081f3223a82de7e58237b8755400c20ac62aeaf5adf480895ce50880  ./skills/chat-risk/references/runner.md
+dbcc1bb1a97dd2da1b069ab15e5687c9be1ae8a022ff5dc0b72dde1a535e9b85  ./skills/chat-risk/references/regression.md
+aae63e4edef06235208570f6580ad40fa5704b1621dcf9bf67b6e752472e9f05  ./skills/chat-risk/references/runner.md
 b7463f5521c11bbe7099c84a2a09be136fba095f41cb50c3221e2e9d6f0e15dd  ./skills/chat-risk/references/scoring.md
 ff672b122375b4906d76020b82a08ef4c8cfcdbfe1eed4c6506d21f16429a0b4  ./skills/chat-risk/references/tokens.md
 dc601f702677394d6b6c960961b0c3dacbdf417a0bd025ba4c61a8f441c8f07c  ./skills/chat-risk/scripts/check.cjs
@@ -30,4 +30,4 @@ dc601f702677394d6b6c960961b0c3dacbdf417a0bd025ba4c61a8f441c8f07c  ./skills/chat-
 e72004912dbff6e6a2a8227847454b28eac70af5d21903603477dca9131b062f  ./skills/chat-risk/scripts/panel.cjs
 1e209ecac22781a12fa39a56b9ad37398964b4488ef2921a6fcb22fe191d6f3e  ./skills/chat-risk/scripts/reply.cjs
 7169ffbd8bdde92e907e835aca2593fc4c70e853e8658faa5c37ce94977d3622  ./skills/chat-risk/scripts/score.cjs
-b12a254d6c1e0330031b464b7cec5870606b935245a6b1accc7b68971547af31  ./skills/chat-risk/scripts/tokens.cjs
+4f2d70b83abf6285a84ffa55299a95e49ef70f7cbbe6996a1d71a734ef1e1317  ./skills/chat-risk/scripts/tokens.cjs
